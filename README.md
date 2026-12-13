@@ -1,4 +1,18 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# SmsExpenseTracker
+
+An Android React Native app that scans inbox messages on demand, recognizes common debit notifications, and stores categorized transactions locally on the device.
+
+Requires Node.js 22.11 or later and Java 17 for Android builds. Run `npx react-native doctor` to check your Android toolchain.
+
+## SMS access and data
+
+Tap **Sync SMS** and grant Android SMS access to scan inbox messages dated from the start of the current month. The app filters likely OTP, credit, failure, due, and promotional messages, then stores matching transactions in AsyncStorage on the device. It does not send SMS contents to a server. Long-press a saved transaction to delete it.
+
+`READ_SMS` and `RECEIVE_SMS` are sensitive Android permissions. Distribution through Google Play is subject to Google's SMS permission policy; permission approval is not guaranteed for apps that are not eligible.
+
+## GitHub Actions
+
+Pushes and pull requests targeting `main` or `master`, and manual workflow dispatches, run `.github/workflows/android-build.yml`. The workflow uploads `SmsExpenseTracker-release-apk` as an artifact. The APK uses the template's debug signing key for testing; configure a private release keystore before distributing a production build.
 
 # Getting Started
 
